@@ -1,0 +1,73 @@
+{
+ "title": "بنك أسئلة SQL",
+ "subtitle": "تمرين قواعد البيانات محلول — صواب وخطأ وأوامر SQL لتصميم قاعدة البيانات",
+ "source": "حل تمرين SQL اللي اشتغلنا عليه",
+ "sections": [
+  {
+   "title": "السؤال الأول: ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة",
+   "type": "tf",
+   "questions": [
+    {
+     "q": "مصمم قاعدة البيانات لا يهتم بتحديد العلاقات بين الجداول.",
+     "answer": "خطأ",
+     "why": "تحديد العلاقات بين الجداول من أهم مهام مصمم قاعدة البيانات."
+    },
+    {
+     "q": "الأمر TRUNCATE يحذف الجدول بهيكله وكل بياناته.",
+     "answer": "خطأ",
+     "why": "الأمر TRUNCATE يحذف البيانات فقط ويُبقي هيكل الجدول، أما حذف الجدول بهيكله وبياناته فيكون بالأمر DROP."
+    },
+    {
+     "q": "القيمة NULL تعني أن القيمة غير معروفة أو غير متاحة أو غير محددة.",
+     "answer": "صح"
+    },
+    {
+     "q": "يمكن أن يحتوي الجدول على أكثر من مفتاح أساسي مستقل في الوقت نفسه.",
+     "answer": "خطأ",
+     "why": "لكل جدول مفتاح أساسي واحد فقط، وقد يكون مركبًا من أكثر من عمود."
+    },
+    {
+     "q": "النوع CHAR(n) يخزن نصًا متغير الطول.",
+     "answer": "خطأ",
+     "why": "النوع CHAR(n) ثابت الطول، أما النص متغير الطول فيُخزَّن بالنوع VARCHAR(n)."
+    },
+    {
+     "q": "القيد UNIQUE يمنع تكرار القيمة في العمود.",
+     "answer": "صح"
+    },
+    {
+     "q": "العلاقة Many-to-Many تعني أن كل سجل في الجدول الأول يرتبط بسجل واحد فقط في الجدول الثاني.",
+     "answer": "خطأ",
+     "why": "في علاقة Many-to-Many يرتبط كل سجل في الجدول الأول بعدة سجلات في الجدول الثاني، والعكس صحيح."
+    },
+    {
+     "q": "للبحث عن الدرجات التي لم تُرصد نكتب الشرط WHERE Grade = NULL.",
+     "answer": "خطأ",
+     "why": "القيمة NULL لا تُقارن بعلامة =، والصحيح: WHERE Grade IS NULL."
+    },
+    {
+     "q": "النوع DECIMAL(5,2) يخزن عددًا من 5 أرقام منها رقمان بعد العلامة العشرية.",
+     "answer": "صح"
+    },
+    {
+     "q": "الترتيب الافتراضي في ORDER BY هو الترتيب التصاعدي ASC.",
+     "answer": "صح"
+    }
+   ]
+  },
+  {
+   "title": "السؤال الثاني: اكتب أوامر SQL المطلوبة لتصميم قاعدة البيانات",
+   "type": "essay",
+   "questions": [
+    {
+     "q": "البرنامج الأول: صمم جدول التسجيل Registration الذي يربط الطالب بالمقررات، بحيث: يتكون من StudentID وCourseCode وGrade — الدرجة Grade عدد عشري (5 أرقام منها رقمان بعد العلامة) وقيمتها بين 0 و100 — المفتاح الأساسي مركب من (StudentID, CourseCode) — StudentID مفتاح أجنبي من Students، وCourseCode مفتاح أجنبي من Courses.",
+     "answer": "CREATE TABLE Registration (\n    StudentID  INT,\n    CourseCode VARCHAR(10),\n    Grade      DECIMAL(5,2) CHECK (Grade BETWEEN 0 AND 100),\n    PRIMARY KEY (StudentID, CourseCode),\n    FOREIGN KEY (StudentID)  REFERENCES Students(StudentID),\n    FOREIGN KEY (CourseCode) REFERENCES Courses(CourseCode)\n);"
+    },
+    {
+     "q": "البرنامج الثاني: صمم قاعدة بيانات لمكتبة المعهد باسم Library تتكون من جدولين: Books: BookID (مفتاح أساسي)، Title (لا يُترك فارغًا)، Price (عدد عشري لا يقل عن صفر)، Copies (عدد صحيح قيمته الافتراضية 1). Borrowings: BorrowID (مفتاح أساسي)، BookID (مفتاح أجنبي من Books)، StudentID (مفتاح أجنبي من Students)، BorrowDate (تاريخ لا يُترك فارغًا).",
+     "answer": "CREATE DATABASE Library;\nUSE Library;\n\nCREATE TABLE Books (\n    BookID INT PRIMARY KEY,\n    Title  VARCHAR(100) NOT NULL,\n    Price  DECIMAL(10,2) CHECK (Price >= 0),\n    Copies INT DEFAULT 1\n);\n\nCREATE TABLE Borrowings (\n    BorrowID   INT PRIMARY KEY,\n    BookID     INT,\n    StudentID  INT,\n    BorrowDate DATE NOT NULL,\n    FOREIGN KEY (BookID)    REFERENCES Books(BookID),\n    FOREIGN KEY (StudentID) REFERENCES Students(StudentID)\n);"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "investment": {
+  "totalSeconds": 3131,
+  "parts": [
+   {
+    "n": 1,
+    "seconds": 783,
+    "src": "/audio/investment/part-1.txt"
+   },
+   {
+    "n": 2,
+    "seconds": 783,
+    "src": "/audio/investment/part-2.txt"
+   },
+   {
+    "n": 3,
+    "seconds": 783,
+    "src": "/audio/investment/part-3.txt"
+   },
+   {
+    "n": 4,
+    "seconds": 783,
+    "src": "/audio/investment/part-4.txt"
+   }
+  ]
+ },
+ "public-services": {
+  "totalSeconds": 2540,
+  "parts": [
+   {
+    "n": 1,
+    "seconds": 635,
+    "src": "/audio/public-services/part-1.txt"
+   },
+   {
+    "n": 2,
+    "seconds": 635,
+    "src": "/audio/public-services/part-2.txt"
+   },
+   {
+    "n": 3,
+    "seconds": 635,
+    "src": "/audio/public-services/part-3.txt"
+   },
+   {
+    "n": 4,
+    "seconds": 635,
+    "src": "/audio/public-services/part-4.txt"
+   }
+  ]
+ },
+ "macro": {
+  "totalSeconds": 1809,
+  "parts": [
+   {
+    "n": 1,
+    "seconds": 452,
+    "src": "/audio/macro/part-1.txt"
+   },
+   {
+    "n": 2,
+    "seconds": 452,
+    "src": "/audio/macro/part-2.txt"
+   },
+   {
+    "n": 3,
+    "seconds": 452,
+    "src": "/audio/macro/part-3.txt"
+   },
+   {
+    "n": 4,
+    "seconds": 452,
+    "src": "/audio/macro/part-4.txt"
+   }
+  ]
+ }
+}
